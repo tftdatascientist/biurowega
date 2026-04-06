@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+
+const packages = [
+  {
+    name: "KPiR / Ryczałt",
+    price: "od 200",
+    desc: "Dla jednoosobowych działalności i małych firm",
+    features: ["Księga przychodów i rozchodów lub ryczałt", "Ewidencja VAT", "Rozliczenia PIT miesięczne/kwartalne", "Roczne zeznanie podatkowe", "Ewidencja środków trwałych"],
+    accent: false
+  },
+  {
+    name: "Pełna księgowość",
+    price: "od 800",
+    desc: "Dla spółek z o.o. i większych podmiotów",
+    features: ["Prowadzenie ksiąg rachunkowych", "Bilans i rachunek zysków i strat", "Sprawozdania finansowe", "Rozliczenia CIT i VAT", "Raportowanie zarządcze", "Pliki JPK"],
+    accent: true
+  },
+  {
+    name: "Kadry i płace",
+    price: "od 50",
+    desc: "Cena za pracownika miesięcznie",
+    features: ["Listy płac", "Deklaracje ZUS", "Umowy o pracę i cywilnoprawne", "Akta osobowe", "Świadectwa pracy"],
+    accent: false
+  }
+];
+---
+<Base title="Cennik | Biuro Rachunkowe WEGA" description="Cennik usług księgowych Biura Rachunkowego WEGA. Uczciwe ceny, przejrzyste warunki." activePage="cennik">
+
+<section class="py-20 bg-neutral">
+  <div class="max-w-7xl mx-auto px-6 text-center">
+    <span class="text-accent font-bold tracking-widest uppercase text-sm">Cennik</span>
+    <h1 class="font-headline font-bold text-4xl lg:text-5xl text-primary mt-3 mb-4">Przejrzyste warunki</h1>
+    <p class="text-xl text-slate-600 max-w-2xl mx-auto">Ceny ustalamy indywidualnie w zależności od zakresu usług i liczby dokumentów. Poniżej orientacyjne stawki.</p>
+  </div>
+</section>
+
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {packages.map(pkg => (
+        <div class:list={["rounded-2xl p-8 border-2 flex flex-col", pkg.accent ? "border-primary bg-primary text-white shadow-xl" : "border-slate-200 bg-white"]}>
+          <h3 class:list={["font-headline font-bold text-xl mb-2", pkg.accent ? "text-white" : "text-primary"]}>{pkg.name}</h3>
+          <p class:list={["text-sm mb-6", pkg.accent ? "text-slate-300" : "text-slate-600"]}>{pkg.desc}</p>
+          <div class="mb-8">
+            <span class:list={["text-4xl font-extrabold", pkg.accent ? "text-secondary" : "text-primary"]}>{pkg.price}</span>
+            <span class:list={["text-sm ml-1", pkg.accent ? "text-slate-300" : "text-slate-600"]}>zł netto/mies.</span>
+          </div>
+          <ul class="space-y-3 mb-8 flex-grow">
+            {pkg.features.map(f => (
+              <li class="flex items-start gap-3">
+                <span class:list={["material-symbols-outlined text-lg mt-0.5", pkg.accent ? "text-secondary" : "text-accent"]}>check_circle</span>
+                <span class:list={[pkg.accent ? "text-slate-200" : "text-slate-700"]}>{f}</span>
+              </li>
+            ))}
+          </ul>
+          <a href="/kontakt/" class:list={["text-center py-3 rounded-lg font-bold transition-all active:scale-95 block", pkg.accent ? "bg-accent text-white hover:opacity-90" : "bg-neutral text-primary hover:bg-slate-200"]}>
+            Zapytaj o ofertę
+          </a>
+        </div>
+      ))}
+    </div>
+    <p class="text-center text-slate-500 text-sm mt-12">* Podane ceny są orientacyjne i mogą się różnić w zależności od ilości dokumentów, formy prawnej i zakresu usług. Skontaktuj się z nami po indywidualną wycenę.</p>
+  </div>
+</section>
+
+<section class="py-16 bg-neutral border-y border-slate-100">
+  <div class="max-w-7xl mx-auto px-6">
+    <h2 class="font-headline font-bold text-2xl text-primary mb-8 text-center">Dodatkowe usługi</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {[
+        { name: "Doradztwo podatkowe", price: "od 150 zł/h" },
+        { name: "Audyt dokumentacji", price: "wycena indywidualna" },
+        { name: "Rejestracja firmy", price: "od 300 zł" },
+        { name: "Roczne zeznanie PIT", price: "od 100 zł" },
+      ].map(item => (
+        <div class="bg-white rounded-xl p-6 border border-slate-200 text-center">
+          <div class="font-medium text-primary mb-2">{item.name}</div>
+          <div class="text-slate-600 text-sm">{item.price}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+</Base>

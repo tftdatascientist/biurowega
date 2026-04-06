@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Biuro Rachunkowe WEGA | Profesjonalna Księgowość Włocławek" activePage="home">
+
+<!-- Hero -->
+<section class="relative overflow-hidden bg-neutral py-24 lg:py-32">
+  <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#669bbc 0.5px, transparent 0.5px), radial-gradient(#669bbc 0.5px, #f8fafc 0.5px); background-size: 20px 20px; background-position: 0 0, 10px 10px;"></div>
+  <div class="relative max-w-7xl mx-auto px-6">
+    <div class="max-w-2xl">
+      <h1 class="font-headline font-extrabold text-5xl lg:text-7xl text-primary leading-tight mb-6">
+        Twoja księgowość w dobrych rękach
+      </h1>
+      <p class="text-xl text-slate-600 mb-10 leading-relaxed">
+        Profesjonalna obsługa księgowa dla małych i średnich przedsiębiorstw. Zapewniamy bezpieczeństwo finansowe i pełną zgodność z aktualnymi przepisami.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href="/kontakt/" class="bg-accent text-white px-8 py-4 rounded-lg font-bold hover:opacity-90 transition-all shadow-lg active:scale-95 inline-block">
+          Skontaktuj się
+        </a>
+        <a href="/uslugi/" class="bg-white border-2 border-primary text-primary px-8 py-4 rounded-lg font-bold hover:bg-primary hover:text-white transition-all active:scale-95 inline-block">
+          Poznaj ofertę
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <span class="text-accent font-bold tracking-widest uppercase text-sm">Nasze Usługi</span>
+      <h2 class="font-headline font-bold text-3xl lg:text-4xl text-primary mt-3">Kompleksowe rozwiązania dla biznesu</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {[
+        { icon: "account_balance_wallet", title: "Księga Przychodów i Rozchodów", desc: "Prowadzenie ewidencji dla jednoosobowych działalności gospodarczych i spółek cywilnych." },
+        { icon: "description", title: "Ryczałt ewidencjonowany", desc: "Uproszczona forma opodatkowania dla przedsiębiorców stawiających na przejrzystość rozliczeń." },
+        { icon: "business_center", title: "Pełna księgowość", desc: "Profesjonalne prowadzenie ksiąg handlowych dla spółek z o.o. i innych podmiotów." },
+        { icon: "receipt_long", title: "Rozliczenia VAT / JPK", desc: "Terminowe składanie deklaracji, prowadzenie rejestrów zakupu i sprzedaży, pliki JPK." },
+        { icon: "groups", title: "Kadry i płace", desc: "Kompleksowa obsługa kadrowo-płacowa, rozliczenia z ZUS i urzędami skarbowymi." },
+        { icon: "gavel", title: "Doradztwo i audyty", desc: "Wsparcie w optymalizacji podatkowej, audyty dokumentacji i doradztwo biznesowe." },
+      ].map(service => (
+        <a href="/uslugi/" class="p-8 border border-slate-100 rounded-xl bg-white hover:shadow-xl transition-shadow group block">
+          <span class="material-symbols-outlined text-4xl text-secondary mb-6 block">{service.icon}</span>
+          <h3 class="font-headline font-bold text-xl text-primary mb-4">{service.title}</h3>
+          <p class="text-slate-600 mb-6 leading-relaxed">{service.desc}</p>
+          <span class="text-accent font-semibold flex items-center gap-2 group-hover:gap-3 transition-all">
+            Więcej <span class="material-symbols-outlined text-sm">arrow_forward</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Why Us -->
+<section class="py-20 bg-primary text-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+      <div>
+        <div class="text-5xl font-extrabold mb-2 text-secondary">20+</div>
+        <div class="text-lg font-medium opacity-80">Lat doświadczenia</div>
+      </div>
+      <div>
+        <div class="text-5xl font-extrabold mb-2 text-secondary">500+</div>
+        <div class="text-lg font-medium opacity-80">Zadowolonych klientów</div>
+      </div>
+      <div>
+        <div class="text-5xl font-extrabold mb-2 text-secondary">100%</div>
+        <div class="text-lg font-medium opacity-80">Profesjonalne podejście</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-16 bg-neutral border-y border-slate-100">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex flex-col lg:flex-row justify-between items-center gap-8">
+      <div class="text-center lg:text-left">
+        <h2 class="font-headline font-bold text-2xl lg:text-3xl text-primary">Potrzebujesz profesjonalnej obsługi księgowej?</h2>
+        <p class="text-slate-600 mt-2">Umów się na bezpłatną konsultację i poznaj nasze rozwiązania.</p>
+      </div>
+      <a href="/kontakt/" class="bg-accent text-white px-10 py-4 rounded-lg font-bold hover:opacity-90 transition-all shadow-md active:scale-95 whitespace-nowrap inline-block">
+        Rozpocznij współpracę
+      </a>
+    </div>
+  </div>
+</section>
+
+</Base>

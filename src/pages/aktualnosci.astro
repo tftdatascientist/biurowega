@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+
+const posts = [
+  { slug: "ksef-bez-paniki", date: "2025-12-15", title: "KSeF bez paniki — plan i narzędzia dla Twojej firmy", excerpt: "Obowiązkowy Krajowy System e-Faktur zbliża się wielkimi krokami. Dowiedz się, jak się przygotować bez stresu." },
+  { slug: "wakacje-od-zus", date: "2024-11-20", title: "Wakacje od ZUS — kto może skorzystać?", excerpt: "Nowe przepisy pozwalają przedsiębiorcom na miesięczną przerwę od składek ZUS. Sprawdź warunki." },
+  { slug: "zmiany-vat-2024", date: "2024-04-01", title: "Zmiany stawek VAT od 1 kwietnia 2024", excerpt: "Przegląd najważniejszych zmian w stawkach VAT, które weszły w życie z początkiem kwietnia." },
+  { slug: "skladka-zdrowotna-2024", date: "2024-01-15", title: "Składka zdrowotna 2024 — co się zmienia?", excerpt: "Nowe zasady obliczania składki zdrowotnej dla różnych form opodatkowania w 2024 roku." },
+  { slug: "spis-z-natury", date: "2023-12-20", title: "Spis z natury 2023 — obowiązki przedsiębiorcy", excerpt: "Przypomnienie o obowiązku przeprowadzenia spisu z natury na koniec roku podatkowego." },
+  { slug: "ksef-czesc-2", date: "2023-10-15", title: "KSeF — część II: praktyczne aspekty wdrożenia", excerpt: "Kontynuacja cyklu o Krajowym Systemie e-Faktur. Tym razem o praktycznych krokach przygotowawczych." },
+  { slug: "zmiany-kodeks-pracy", date: "2023-04-26", title: "Zmiany w Kodeksie pracy 2023", excerpt: "Praca zdalna, kontrola trzeźwości, nowe urlopy — przegląd najważniejszych zmian w prawie pracy." },
+  { slug: "maly-zus-2023", date: "2023-01-10", title: "Mały ZUS Plus 2023 — nowe limity", excerpt: "Zmiana progów przychodowych uprawniających do korzystania z ulgi Mały ZUS Plus." },
+  { slug: "nowy-lad-2022", date: "2022-01-05", title: "Nowy Ład 2022 — podsumowanie zmian podatkowych", excerpt: "Kompleksowy przegląd zmian, które weszły w życie wraz z reformą Polski Ład." },
+];
+---
+<Base title="Aktualności | Biuro Rachunkowe WEGA" description="Aktualności podatkowe, zmiany w przepisach, porady księgowe — blog Biura Rachunkowego WEGA." activePage="aktualnosci">
+
+<section class="py-20 bg-neutral">
+  <div class="max-w-7xl mx-auto px-6 text-center">
+    <span class="text-accent font-bold tracking-widest uppercase text-sm">Blog</span>
+    <h1 class="font-headline font-bold text-4xl lg:text-5xl text-primary mt-3 mb-4">Aktualności</h1>
+    <p class="text-xl text-slate-600 max-w-2xl mx-auto">Śledzimy zmiany w przepisach podatkowych i dzielimy się wiedzą z naszymi klientami.</p>
+  </div>
+</section>
+
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {posts.map(post => (
+        <article class="border border-slate-100 rounded-xl overflow-hidden hover:shadow-lg transition-shadow">
+          <div class="h-48 bg-gradient-to-br from-primary/10 to-secondary/20 flex items-center justify-center">
+            <span class="material-symbols-outlined text-6xl text-secondary/40">article</span>
+          </div>
+          <div class="p-6">
+            <time class="text-xs font-bold text-slate-400 uppercase">{new Date(post.date).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })}</time>
+            <h2 class="font-headline font-bold text-lg text-primary mt-2 mb-3">{post.title}</h2>
+            <p class="text-slate-600 text-sm leading-relaxed">{post.excerpt}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+</Base>

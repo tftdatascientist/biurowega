@@ -1,0 +1,146 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  activePage?: string;
+}
+
+const { title, description = "Biuro Rachunkowe WEGA — profesjonalna obsługa księgowa dla firm z Włocławka i okolic. KPiR, ryczałt, pełna księgowość, kadry i płace.", activePage = "" } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pl_PL" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-white font-body text-slate-800">
+  <header class="bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200 shadow-sm">
+    <div class="flex justify-between items-center max-w-7xl mx-auto px-6 h-20">
+      <a href="/" class="text-2xl font-black tracking-tighter text-primary">WEGA</a>
+      <nav class="hidden lg:flex items-center space-x-8">
+        {[
+          { href: "/", label: "Strona główna", id: "home" },
+          { href: "/uslugi/", label: "Usługi", id: "uslugi" },
+          { href: "/o-nas/", label: "O nas", id: "o-nas" },
+          { href: "/cennik/", label: "Cennik", id: "cennik" },
+          { href: "/aktualnosci/", label: "Aktualności", id: "aktualnosci" },
+          { href: "/kontakt/", label: "Kontakt", id: "kontakt" },
+        ].map(link => (
+          <a
+            href={link.href}
+            class:list={[
+              "font-headline font-medium text-sm transition-colors",
+              activePage === link.id
+                ? "text-primary border-b-2 border-accent pb-1"
+                : "text-slate-600 hover:text-primary"
+            ]}
+          >{link.label}</a>
+        ))}
+      </nav>
+      <div class="flex items-center gap-4">
+        <a href="tel:+48542351855" class="hidden sm:flex items-center gap-2 text-primary font-semibold text-sm">
+          <span class="material-symbols-outlined text-xl">phone</span>
+          <span>(54) 235-18-55</span>
+        </a>
+        <button id="mobile-menu-btn" class="lg:hidden text-primary" aria-label="Menu">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-6 py-4">
+      {[
+        { href: "/", label: "Strona główna" },
+        { href: "/uslugi/", label: "Usługi" },
+        { href: "/o-nas/", label: "O nas" },
+        { href: "/cennik/", label: "Cennik" },
+        { href: "/aktualnosci/", label: "Aktualności" },
+        { href: "/kontakt/", label: "Kontakt" },
+      ].map(link => (
+        <a href={link.href} class="block py-3 text-slate-700 font-medium border-b border-slate-100">{link.label}</a>
+      ))}
+      <a href="tel:+48542351855" class="flex items-center gap-2 text-primary font-semibold py-3">
+        <span class="material-symbols-outlined text-xl">phone</span>
+        (54) 235-18-55
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <slot />
+  </main>
+
+  <footer class="bg-primary text-white py-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto px-6">
+      <div>
+        <span class="text-xl font-bold text-white mb-4 block">WEGA</span>
+        <p class="text-sm leading-relaxed text-slate-300">
+          Twoje zaufane biuro rachunkowe we Włocławku. Od lat wspieramy lokalny biznes, dostarczając rzetelne usługi księgowe i doradcze.
+        </p>
+        <div class="flex gap-4 mt-6">
+          <a href="https://www.facebook.com/burowega" target="_blank" rel="noopener" class="text-white hover:text-accent transition-colors" aria-label="Facebook">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="mailto:wega@biurowega.pl" class="text-white hover:text-accent transition-colors" aria-label="Email">
+            <span class="material-symbols-outlined">mail</span>
+          </a>
+        </div>
+      </div>
+      <div class="text-sm leading-relaxed text-slate-300">
+        <h4 class="text-white font-bold mb-4 uppercase tracking-wider">Dane kontaktowe</h4>
+        <ul class="space-y-3">
+          <li class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-secondary">location_on</span>
+            <span>ul. Świętego Antoniego 3A<br/>87-800 Włocławek</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-secondary">phone</span>
+            <span>(54) 235-18-55 / 530-802-102</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-secondary">mail</span>
+            <span>wega@biurowega.pl</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-secondary">badge</span>
+            <span>NIP: 8883114981 | KRS: 0000401592</span>
+          </li>
+        </ul>
+      </div>
+      <div class="text-sm leading-relaxed text-slate-300">
+        <h4 class="text-white font-bold mb-4 uppercase tracking-wider">Godziny otwarcia</h4>
+        <ul class="space-y-2">
+          <li class="flex justify-between"><span>Poniedziałek - Piątek:</span><span class="text-white font-medium">8:00 - 16:00</span></li>
+          <li class="flex justify-between"><span>Sobota:</span><span class="text-white font-medium">Zamknięte</span></li>
+          <li class="flex justify-between"><span>Niedziela:</span><span class="text-white font-medium">Zamknięte</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+      <p class="text-sm text-slate-300">&copy; {new Date().getFullYear()} WEGA Sp. z o.o. Wszelkie prawa zastrzeżone.</p>
+      <div class="flex gap-6">
+        <a class="text-slate-300 hover:text-accent transition-colors underline" href="/polityka-prywatnosci/">Polityka prywatności</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    btn?.addEventListener('click', () => menu?.classList.toggle('hidden'));
+  </script>
+</body>
+</html>

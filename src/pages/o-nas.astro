@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="O nas | Biuro Rachunkowe WEGA" description="Poznaj Biuro Rachunkowe WEGA — doświadczony zespół księgowych z Włocławka. Ponad 20 lat na rynku." activePage="o-nas">
+
+<section class="py-20 bg-neutral">
+  <div class="max-w-7xl mx-auto px-6 text-center">
+    <span class="text-accent font-bold tracking-widest uppercase text-sm">O nas</span>
+    <h1 class="font-headline font-bold text-4xl lg:text-5xl text-primary mt-3 mb-4">Poznaj Biuro Rachunkowe WEGA</h1>
+    <p class="text-xl text-slate-600 max-w-2xl mx-auto">Zaufany partner finansowy dla firm z Włocławka i okolic od ponad 20 lat.</p>
+  </div>
+</section>
+
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <h2 class="font-headline font-bold text-3xl text-primary mb-6">Kim jesteśmy</h2>
+        <p class="text-slate-600 leading-relaxed mb-6">
+          Biuro Rachunkowe WEGA to miejsce, w którym Twoja księgowość znajdzie się w dobrych rękach. Prowadzenie firmy wiąże się z koniecznością poświęcenia jej dużej ilości czasu i uwagi — szczególnie w zakresie rozliczeń podatkowych i kadrowych.
+        </p>
+        <p class="text-slate-600 leading-relaxed mb-6">
+          Nasz zespół doświadczonych księgowych przejmie te obowiązki, abyś mógł skupić się na rozwoju swojego biznesu. Oferujemy kompleksową obsługę księgową, kadrowo-płacową oraz doradztwo podatkowe.
+        </p>
+        <p class="text-slate-600 leading-relaxed">
+          Działamy na rynku włocławskim od ponad 20 lat, obsługując ponad 500 firm — od jednoosobowych działalności po spółki z ograniczoną odpowiedzialnością. Każdy klient traktowany jest indywidualnie.
+        </p>
+      </div>
+      <div class="bg-neutral rounded-2xl p-12">
+        <div class="grid grid-cols-2 gap-8 text-center">
+          <div>
+            <div class="text-4xl font-extrabold text-primary">20+</div>
+            <div class="text-slate-600 mt-2">lat doświadczenia</div>
+          </div>
+          <div>
+            <div class="text-4xl font-extrabold text-primary">500+</div>
+            <div class="text-slate-600 mt-2">obsłużonych firm</div>
+          </div>
+          <div>
+            <div class="text-4xl font-extrabold text-primary">6</div>
+            <div class="text-slate-600 mt-2">zakresów usług</div>
+          </div>
+          <div>
+            <div class="text-4xl font-extrabold text-primary">100%</div>
+            <div class="text-slate-600 mt-2">zaangażowania</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-20 bg-neutral">
+  <div class="max-w-7xl mx-auto px-6">
+    <h2 class="font-headline font-bold text-3xl text-primary mb-12 text-center">Dlaczego WEGA?</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {[
+        { icon: "verified", title: "Doświadczenie", desc: "Ponad 20 lat praktyki w obsłudze firm różnych branż i wielkości. Znamy specyfikę lokalnego rynku." },
+        { icon: "handshake", title: "Indywidualne podejście", desc: "Każdego klienta traktujemy jako partnera. Dopasowujemy zakres usług do realnych potrzeb firmy." },
+        { icon: "update", title: "Aktualność wiedzy", desc: "Śledzimy zmiany w przepisach podatkowych i informujemy klientów o nowych obowiązkach i możliwościach." },
+      ].map(item => (
+        <div class="bg-white p-8 rounded-xl shadow-sm">
+          <span class="material-symbols-outlined text-4xl text-accent mb-4 block">{item.icon}</span>
+          <h3 class="font-headline font-bold text-xl text-primary mb-3">{item.title}</h3>
+          <p class="text-slate-600 leading-relaxed">{item.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="py-16 bg-white border-t border-slate-100">
+  <div class="max-w-7xl mx-auto px-6 text-center">
+    <h2 class="font-headline font-bold text-2xl lg:text-3xl text-primary mb-4">Chcesz dowiedzieć się więcej?</h2>
+    <p class="text-slate-600 mb-8">Zadzwoń lub napisz — chętnie opowiemy o naszych usługach.</p>
+    <a href="/kontakt/" class="bg-accent text-white px-10 py-4 rounded-lg font-bold hover:opacity-90 transition-all shadow-md active:scale-95 inline-block">
+      Skontaktuj się
+    </a>
+  </div>
+</section>
+
+</Base>
